@@ -24,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -40,7 +41,6 @@ import com.example.activity9.viewmodel.PenyediaViewModel
 import com.example.activity9.viewmodel.StatusUiSiswa
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.items
-import com.example.activity9.view.SiswaTopAppBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,6 +52,9 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    LaunchedEffect(Unit) {
+        viewModel.loadSiswa()
+    }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -140,10 +143,10 @@ fun DaftarSiswa(
     itemSiswa : List<DataSiswa>,
     //edit 2.1 : tambahkab parameter onSiswaClick
     onSiswaClick: (DataSiswa) -> Unit,
-    modifier: Modifier=Modifier
+    modifier: Modifier = Modifier
 ){
-    LazyColumn(modifier = Modifier){
-        items(items = itemSiswa, key = {it.id}){
+    LazyColumn(modifier = modifier){
+        items(items = itemSiswa){
                 person ->
             ItemSiswa(
                 siswa = person,
