@@ -1,6 +1,8 @@
 package com.example.activity9.viewmodel
 
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.activity9.modeldata.DataSiswa
@@ -23,4 +25,8 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
 
     var statusUIDetail: StatusUIDetail by mutableStateOf(statusUIDetail.Loading)
         private set
+
+    init {
+        getSatuSiswa()
+    }
 }
