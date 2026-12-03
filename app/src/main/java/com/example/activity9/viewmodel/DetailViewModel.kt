@@ -21,5 +21,5 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
 
     private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
-
+    var statusUIDetail: StatusUIDetail by mutableStateOf(statusUIDetail.Loading)
 }
