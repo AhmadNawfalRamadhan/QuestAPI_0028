@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.activity9.repositori.RepositoryDataSiswa
 import com.example.activity9.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import okhttp3.Response
 
 class EditViewModel(savedStateHandle: SavedStateHandle,private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
 
@@ -21,6 +22,11 @@ class EditViewModel(savedStateHandle: SavedStateHandle,private val repositoryDat
             uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
                 .toUiStateSiswa(true)
         }
+    }
+
+    fun updateUiState(detailSiswa: DetailSiswa){
+        uiStateSiswa =
+            UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
     }
 
 
