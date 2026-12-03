@@ -1,5 +1,7 @@
 package com.example.activity9.viewmodel
 
+import android.R.id.message
+import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -11,6 +13,7 @@ import com.example.activity9.modeldata.DataSiswa
 import com.example.activity9.repositori.RepositoryDataSiswa
 import com.example.activity9.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import okhttp3.Response
 import okio.IOException
 import retrofit2.HttpException
 
@@ -45,8 +48,19 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
                  StatusUIDetail.Error
              }
             catch (e: HttpException){
-            StatusUIDetail.Error
+                StatusUIDetail.Error
+            }
         }
+    }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+        if (resp.isSuccessful){
+            println("Sukses Hapus Data : ${resp.message()}")
+        }else{
+            println("Gagal Hapus Data : ${resp.message()}")
         }
     }
 }
