@@ -5,9 +5,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.activity9.modeldata.DataSiswa
 import com.example.activity9.repositori.RepositoryDataSiswa
 import com.example.activity9.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
+import okio.IOException
 
 
 sealed interface StatusUIDetail {
@@ -28,5 +32,17 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
 
     init {
         getSatuSiswa()
+    }
+
+    fun getSatuSiswa(){
+        viewModelScope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
+            }
+             catch (e: IOException){
+
+             }
+        }
     }
 }
