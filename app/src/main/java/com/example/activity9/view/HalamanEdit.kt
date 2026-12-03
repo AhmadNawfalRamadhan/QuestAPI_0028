@@ -25,132 +25,48 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.activity9.R
+import com.example.activity9.uicontroller.route.DestinasiEdit
 import com.example.activity9.uicontroller.route.DestinasiEntry
 import com.example.activity9.viewmodel.DetailSiswa
+import com.example.activity9.viewmodel.EditViewModel
 import com.example.activity9.viewmodel.EntryViewModel
 import com.example.activity9.viewmodel.PenyediaViewModel
 import com.example.activity9.viewmodel.UIStateSiswa
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
-fun EntrySiswaScreen(
+fun EditSiswaScreen(
     navigateBack: () -> Unit,
+    onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EntryViewModel = viewModel(factory = PenyediaViewModel
-        .Factory)
+    viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
-    val coroutineScope = rememberCoroutineScope()
-    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-    Scaffold (
-        modifier = modifier.nestedScroll(scrollBehavior
-            .nestedScrollConnection),
+    Scaffold(
         topBar = {
             SiswaTopAppBar(
-                title = stringResource(DestinasiEntry.titleRes),
+                title = stringResource(DestinasiEdit.titleRes),
                 canNavigateBack = true,
-                navigateUp = navigateBack,
-                scrollBehavior = scrollBehavior
+                navigateUp = onNavigateUp
             )
-        }) { innerPadding ->
+        },
+        modifier = modifier
+    ) { innerPadding ->
+
+        val coroutineScope = rememberCoroutineScope()
+
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    viewModel.addSiswa()
+                    viewModel.editSatuSiswa()
                     navigateBack()
                 }
             },
-            modifier = Modifier
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .fillMaxWidth()
+            modifier = Modifier.padding(innerPadding)
         )
-    }
-}
 
-@Composable
-fun EntrySiswaBody(
-    uiStateSiswa: UIStateSiswa,
-    onSiswaValueChange: (DetailSiswa) -> Unit,
-    onSaveClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column (
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(id
-        = R.dimen.padding_large)),
-        modifier = modifier.padding(dimensionResource(id = R.dimen
-            .padding_medium))
-    ) {
-        FormTambahSiswa(
-            detailSiswa = uiStateSiswa.detailSiswa,
-            onValueChange = onSiswaValueChange,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Button(
-            onClick = onSaveClick,
-            enabled = uiStateSiswa.isEntryValid,
-            shape = MaterialTheme.shapes.small,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(R.string.btn_submit))
-        }
-    }
-}
-
-@Composable
-fun FormTambahSiswa(
-    detailSiswa: DetailSiswa,
-    modifier: Modifier = Modifier,
-    onValueChange: (DetailSiswa) -> Unit = {},
-    enabled: Boolean = true
-){
-    Column (
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(id
-        = R.dimen.padding_medium))
-    ){
-        OutlinedTextField(
-            value = detailSiswa.nama,
-            onValueChange = {onValueChange(detailSiswa.copy(nama=it))},
-            label = { Text(stringResource(R.string.nama)) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            singleLine = true
-        )
-        OutlinedTextField(
-            value = detailSiswa.alamat,
-            onValueChange = {onValueChange(detailSiswa.copy(alamat=it))},
-            label = { Text(stringResource(R.string.alamat)) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            singleLine = true
-        )
-        OutlinedTextField(
-            value = detailSiswa.telpon,
-            onValueChange = {onValueChange(detailSiswa.copy(telpon = it))},
-            keyboardOptions = KeyboardOptions(
-                keyboardType =
-                    KeyboardType.Number
-            ),
-            label = { Text(text = stringResource(R.string.telpon)) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            singleLine = true
-        )
-        if (enabled) {
-            Text(
-                text = stringResource(R.string.required_field),
-                modifier = Modifier.padding(start = dimensionResource
-                    (id = R.dimen.padding_medium))
-            )
-        }
-        HorizontalDivider(
-            modifier = Modifier.padding(bottom = dimensionResource(R
-                .dimen.padding_medium)),
-            thickness = dimensionResource(R.dimen.padding_small),
-            color = DividerDefaults.color
-        )
     }
 }
