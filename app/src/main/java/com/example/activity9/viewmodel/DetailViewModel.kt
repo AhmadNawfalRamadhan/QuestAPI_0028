@@ -12,6 +12,7 @@ import com.example.activity9.repositori.RepositoryDataSiswa
 import com.example.activity9.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import okio.IOException
+import retrofit2.HttpException
 
 
 sealed interface StatusUIDetail {
@@ -41,8 +42,11 @@ class DetailViewModel(savedStateHandle: SavedStateHandle, private val repository
                 StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
             }
              catch (e: IOException){
-
+                 StatusUIDetail.Error
              }
+            catch (e: HttpException){
+            StatusUIDetail.Error
+        }
         }
     }
 }
